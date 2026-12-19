@@ -1,0 +1,52 @@
+/* mobile.css — celular e desempenho (12/12/2026). Carregado por último. Para desfazer, remova o <link>. */
+
+/* Desempenho (todas as telas): o navegador só desenha o que está perto da tela */
+.blk { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+.hd, .kd-card, #kdList > *, #hdList > *, #bkList > * { content-visibility: auto; contain-intrinsic-size: auto 150px; }
+img { max-width: 100%; height: auto; }
+
+/* Toque: sem zoom ao focar campos, sem atraso, destaque discreto */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, summary, input, select, textarea, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(var(--acc), .18); }
+
+@media (max-width: 760px), (pointer: coarse) {
+  /* Economia: animações contínuas rodam uma vez só e sem desfoque de fundo */
+  *, *::before, *::after { animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .bgfix::before, .blk::before { will-change: auto; }
+}
+
+@media (max-width: 760px) {
+  /* Campos legíveis e fáceis de tocar (16px evita o zoom automático do iOS) */
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; min-height: 46px; }
+  button, .go, .gav-bar button, [role=button] { min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 22px; height: 22px; }
+
+  /* Barra do topo respeita a área segura do aparelho */
+  .topbar { padding-top: env(safe-area-inset-top, 0px); }
+  footer { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Abertura de página mais curta: o conteúdo aparece mais cedo */
+  body:not([data-page="inicio"]) .page-head { min-height: 112px; margin-bottom: 14px; padding: 14px 16px; border-radius: 16px; }
+  body:not([data-page="inicio"]) .page-head h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.1; margin: 0; }
+  body:not([data-page="inicio"]) .page-head::after { margin-top: 8px; width: 84px; }
+  .crumb { font-size: .72rem; letter-spacing: .08em; margin-bottom: 8px; }
+
+  /* Blocos e cartões: menos margem lateral, mais área de texto */
+  .blk { padding-inline: 14px; margin-block: .9rem; }
+  .gav-body { padding-inline: 12px; }
+  .card, .tool { padding: 14px; }
+  .blk .bt { font-size: 1.35rem; line-height: 1.2; }
+
+  /* Tabelas e listas largas rolam de lado sem puxar a página */
+  .scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; max-width: 100%; }
+  pre, code { overflow-wrap: anywhere; }
+  .blk { overflow-wrap: break-word; }
+
+  /* Botão de voltar ao topo e barra de leitura */
+  .totop { width: 44px; height: 44px; }
+}
+
+@media (max-width: 380px) {
+  .blk { padding-inline: 12px; }
+  body[data-page] .page-toc-list { grid-template-columns: 1fr; }
+}
