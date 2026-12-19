@@ -1,0 +1,170 @@
+/* Design do portal (index e biblioteca). Carregue depois de portal.css.
+   Fontes locais: Shippori Mincho (títulos) e Hanken Grotesk (texto), já incluídas em shinigamis-hollows/fonts. */
+@font-face{font-family:'Shippori Mincho';font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+
+.portal-page{--ease:cubic-bezier(.22,.8,.24,1);--serif:'Shippori Mincho','Hiragino Mincho ProN',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;
+  --c-heart:#e58ad0;--c-spirit:#ff6e6e;--c-murim:#5fd6a8;
+  font-family:var(--sans);font-size:16px;
+  background:
+    radial-gradient(ellipse 620px 520px at 12% 4%,color-mix(in srgb,var(--c-heart) 11%,transparent),transparent 70%),
+    radial-gradient(ellipse 560px 480px at 62% 0%,color-mix(in srgb,var(--c-spirit) 8%,transparent),transparent 70%),
+    radial-gradient(ellipse 700px 560px at 96% 8%,color-mix(in srgb,var(--c-murim) 9%,transparent),transparent 70%),
+    var(--portal-background)}
+.portal-main{max-width:1280px;padding:0 44px}
+.world-card:nth-child(1){--wa:var(--c-heart)}.world-card:nth-child(2){--wa:var(--c-spirit)}.world-card:nth-child(3){--wa:var(--c-murim)}
+
+/* Topo */
+.portal-intro{grid-template-columns:1.5fr 1fr;min-height:600px;padding:76px 0 70px;gap:40px}
+.portal-page h1{font:700 clamp(44px,5vw,76px)/1.06 var(--serif);letter-spacing:-.01em;margin:0 0 30px}
+.portal-page h1 em{display:block;font-style:normal;font-weight:500;color:inherit;margin-left:.55em}
+.portal-copy>p:not(.portal-kicker){max-width:40ch;font-size:18px;line-height:1.75;color:color-mix(in srgb,var(--portal-text) 74%,var(--portal-muted));margin:0 0 34px}
+.portal-actions{gap:28px}
+.portal-button{min-height:52px;padding:13px 24px;border-radius:12px;font:600 15px/1.3 var(--sans)}
+.portal-link{font-size:15px}
+.portal-resume{font-size:14px;margin-top:24px}
+
+/* Órbita: os três pontos têm a cor de cada universo */
+.portal-orbit{width:min(100%,440px);overflow:visible}
+.orbit-ring{border-color:color-mix(in srgb,var(--portal-primary) 30%,transparent)}
+.orbit-core{inset:31%;font:130px/1 var(--serif);border-radius:38px}
+.orbit-word{font:600 14px/1 var(--sans);letter-spacing:.04em;color:var(--portal-text);background:var(--portal-surface);border:1px solid var(--portal-line);border-radius:999px;padding:9px 16px}
+.orbit-point{width:11px;height:11px}
+.point-a{background:var(--c-heart);box-shadow:0 0 22px var(--c-heart)}.point-b{background:var(--c-spirit);box-shadow:0 0 22px var(--c-spirit)}.point-c{background:var(--c-murim);box-shadow:0 0 22px var(--c-murim);width:9px;height:9px}
+
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes spin{to{rotate:360deg}}@keyframes spin-r{to{rotate:-360deg}}
+@keyframes breathe{50%{box-shadow:0 0 120px color-mix(in srgb,var(--portal-primary) 30%,transparent);scale:1.04}}
+@keyframes bob{50%{translate:0 -7px}}
+@keyframes twinkle{50%{opacity:.3;scale:.6}}
+@keyframes drift{50%{translate:0 -6px}}
+.portal-copy>*{animation:rise .7s var(--ease) both}
+.portal-copy>:nth-child(2){animation-delay:.08s}.portal-copy>:nth-child(3){animation-delay:.16s}.portal-copy>:nth-child(4){animation-delay:.24s}
+.portal-orbit{animation:rise 1s var(--ease) .15s both;transform:translate(var(--px,0),var(--py,0));transition:transform .4s var(--ease)}
+.orbit-ring{animation:spin 46s linear infinite}.ring-b{animation:spin-r 34s linear infinite}.ring-c{animation-duration:62s}
+.orbit-core{animation:breathe 5s ease-in-out infinite}
+.orbit-word{animation:bob 6s ease-in-out infinite}.word-b{animation-delay:-2s}.word-c{animation-delay:-4s}
+.orbit-point{animation:twinkle 3.2s ease-in-out infinite}.point-b{animation-delay:-1s}.point-c{animation-delay:-2s}
+
+/* Botões */
+.portal-button{position:relative;overflow:hidden;transition:filter .2s,transform .2s var(--ease),box-shadow .2s}
+.portal-button:after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,#fff4 50%,transparent 65%);translate:-120% 0;transition:translate .6s var(--ease)}
+.portal-button:hover{box-shadow:0 10px 28px color-mix(in srgb,var(--portal-primary) 35%,transparent)}.portal-button:hover:after{translate:120% 0}
+.portal-button:active{transform:scale(.97)}
+.portal-button span,.portal-link span,.sc-arrow{display:inline-block;transition:transform .25s var(--ease)}
+.portal-button:hover span,.portal-link:hover span{transform:translate(3px,-3px)}
+a[href="#universos"].portal-button:hover span{transform:translateY(3px)}
+
+/* Universos: arte em tela cheia, texto sobre a arte */
+.portal-section-head{margin:0 0 28px;align-items:flex-end}
+.portal-page h2{font:700 clamp(30px,3.4vw,44px)/1.15 var(--serif);letter-spacing:0}
+.portal-small{font-size:14px;color:var(--portal-muted)}
+.world-grid{gap:22px;align-items:start}
+.world-card:nth-child(2){margin-top:56px}
+.world-card{position:relative;isolation:isolate;min-height:580px;justify-content:flex-end;border-radius:24px;background:var(--portal-surface);transition:border-color .25s,transform .4s var(--ease),box-shadow .4s}
+.world-card:hover{border-color:color-mix(in srgb,var(--wa) 75%,var(--portal-line));transform:translateY(-6px);box-shadow:0 24px 54px #0007,0 0 0 1px color-mix(in srgb,var(--wa) 30%,transparent)}
+.world-card:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--wa) 18%,transparent),transparent 60%)}
+.world-card:hover:before{opacity:1}
+.world-art{position:absolute;inset:0;height:auto;z-index:0}
+.world-art:after{background:linear-gradient(180deg,transparent 10%,color-mix(in srgb,var(--portal-background) 70%,transparent) 32%,color-mix(in srgb,var(--portal-background) 94%,transparent) 50%,var(--portal-background) 66%)}
+.world-art:before{content:'';position:absolute;left:0;right:0;bottom:0;height:4px;z-index:2;background:var(--wa);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.world-card:hover .world-art:before{transform:scaleX(1)}
+.world-art img{height:100%;transition:transform .9s var(--ease)}.world-card:hover .world-art img{transform:scale(1.06)}
+.heart-art img{object-position:50% 10%}.spirit-art img{object-position:74% 30%}
+.world-number{top:18px;bottom:auto;left:18px;z-index:2;font:600 13px/1 var(--sans);letter-spacing:.02em;color:var(--portal-text);padding:8px 14px;border-radius:999px;background:color-mix(in srgb,var(--portal-background) 62%,transparent);backdrop-filter:blur(8px);border:1px solid color-mix(in srgb,var(--wa) 55%,transparent)}
+.portal-page .murim-art{background:linear-gradient(180deg,color-mix(in srgb,var(--c-murim) 24%,var(--portal-background)),var(--portal-background) 78%);color:var(--c-murim)}
+.murim-art svg{position:absolute;left:0;top:0;width:100%;height:56%}
+.murim-art circle{animation:drift 7s ease-in-out infinite}
+.murim-art path{transition:translate .8s var(--ease)}.world-card:hover .murim-art path:nth-of-type(1){translate:0 -6px}.world-card:hover .murim-art path:nth-of-type(2){translate:0 -3px}.world-card:hover .murim-art path:nth-of-type(4){translate:0 5px}
+.world-content{position:relative;z-index:2;padding:30px;pointer-events:none;flex:0 0 auto}
+.world-content a{pointer-events:auto}
+.world-kicker{font:600 14px/1.4 var(--sans);letter-spacing:0;color:var(--wa);margin:0 0 8px}
+.portal-page .world-card h3{font:700 clamp(28px,2.7vw,38px)/1.12 var(--serif);letter-spacing:0;margin:0 0 14px}
+.world-content>p:not(.world-kicker){font-size:15px;line-height:1.7;color:color-mix(in srgb,var(--portal-text) 78%,var(--portal-muted));margin:0 0 20px}
+.world-tags{margin:0 0 24px;gap:8px}
+.world-tags span{font-size:13px;padding:5px 11px;border-radius:999px;border-color:color-mix(in srgb,var(--portal-text) 22%,transparent);color:var(--portal-text);transition:border-color .2s,background .2s}
+.world-card:hover .world-tags span{border-color:color-mix(in srgb,var(--wa) 60%,transparent);background:color-mix(in srgb,var(--wa) 10%,transparent)}
+.world-enter{background:var(--wa);min-height:54px}
+.world-secondary{font-size:14px;padding:16px 0 0;color:var(--portal-muted)!important;transition:color .2s}
+.world-secondary:hover{color:var(--wa)!important}
+.fx-ready .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease),border-color .25s,box-shadow .4s;transition-delay:calc(var(--i,0)*110ms)}
+.fx-ready .reveal.in{opacity:1;transform:none}
+.fx-ready .world-card.reveal.in:hover{transform:translateY(-6px);transition-delay:0s}
+
+/* Atalhos: lista em linhas, sem caixas */
+.portal-shortcuts{grid-template-columns:1fr 1.7fr;gap:56px;margin:96px 0 72px;padding:0;border:0}
+.portal-shortcuts h2{margin:0 0 14px}
+.portal-shortcuts .portal-small{display:block;max-width:30ch;font-size:15px;line-height:1.6;text-align:left}
+.shortcut-grid{gap:0;border-top:1px solid var(--portal-line)}
+.shortcut-grid>a{gap:22px;padding:26px 4px;border:0;border-bottom:1px solid var(--portal-line);border-radius:0;background:none;transition:padding .3s var(--ease),background .25s}
+.shortcut-grid>a:hover{padding-left:16px;background:color-mix(in srgb,var(--portal-primary) 6%,transparent)}
+.sc-ico{flex:0 0 auto;width:30px;height:30px;color:var(--portal-primary);font:0/0 serif}.sc-ico svg{width:100%;height:100%;display:block}
+.shortcut-grid h3{font:700 22px/1.25 var(--serif);margin:0 0 5px}
+.shortcut-grid p{font-size:15px;color:var(--portal-muted)}
+.shortcut-grid>a>b{font-size:20px}.shortcut-grid>a:hover .sc-arrow{transform:translate(4px,-4px)}
+
+.portal-footer{padding:34px 25px 56px}
+.portal-footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 30px}
+.portal-footer a{font-size:14px;text-decoration:none;color:var(--portal-text)}.portal-footer a:hover{color:var(--portal-primary)}
+.portal-footer p{font-size:13px;margin:14px 0 0}
+
+/* Biblioteca */
+.library-head{padding:72px 0 32px}.library-head h1{font-size:clamp(38px,5vw,60px);margin-bottom:18px}.library-head>p:last-child{font-size:17px;line-height:1.7;max-width:56ch}
+.library-tools label{font-size:14px}.library-tools input,.library-tools select{font:16px var(--sans);min-height:52px;border-radius:12px}
+.library-status{font-size:14px}
+.library-results{gap:16px}
+.library-result{--wa:var(--portal-primary)}
+.library-result[data-system=heartsoul]{--wa:var(--c-heart)}.library-result[data-system=shinigamis]{--wa:var(--c-spirit)}.library-result[data-system=murim]{--wa:var(--c-murim)}
+.library-result a{position:relative;padding:26px 28px;border-radius:16px;overflow:hidden}
+.library-result a:before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--wa)}
+.library-result small{font:600 13px/1.3 var(--sans);letter-spacing:0;text-transform:none;color:var(--wa)}
+.library-result h2{font:700 25px/1.25 var(--serif);margin:10px 0}
+.library-result p{font-size:15px;line-height:1.6}
+.library-result span{font-size:14px;color:var(--wa)}
+.library-result{animation:rise .4s var(--ease) both}
+.library-result:nth-child(2){animation-delay:.04s}.library-result:nth-child(3){animation-delay:.08s}.library-result:nth-child(4){animation-delay:.12s}.library-result:nth-child(n+5){animation-delay:.16s}
+.library-result a{transition:transform .3s var(--ease),border-color .2s,box-shadow .3s}
+.library-result a:hover{transform:translateY(-4px);border-color:var(--wa);box-shadow:0 14px 34px #0005}
+.library-tools :is(input,select){transition:border-color .2s,box-shadow .25s}
+.library-tools :is(input,select):focus{outline:0;border-color:var(--portal-primary);box-shadow:0 0 0 4px color-mix(in srgb,var(--portal-primary) 20%,transparent)}
+.library-empty{font-size:15px;animation:rise .4s var(--ease)}
+
+/* Tablet */
+@media(max-width:1000px){
+  .portal-main{padding:0 28px}
+  .portal-intro{grid-template-columns:1fr .8fr;min-height:480px;padding:52px 0 48px}
+  .world-grid{grid-template-columns:1fr;gap:18px}
+  .world-card,.world-card:nth-child(2){margin-top:0;min-height:440px}
+  .world-content{max-width:560px}
+  .portal-shortcuts{grid-template-columns:1fr;gap:28px;margin:72px 0 48px}
+}
+/* Celular */
+@media(max-width:650px){
+  .portal-main{padding:0 18px}
+  .portal-intro{display:block;position:relative;padding:44px 0 36px;min-height:0}
+  .portal-page h1{font-size:clamp(40px,12.5vw,54px)}
+  .portal-copy>p:not(.portal-kicker){font-size:16px;max-width:32ch}
+  .portal-orbit{position:absolute;width:230px;right:-40px;top:6px;opacity:.2;z-index:0;pointer-events:none;animation:none}
+  .orbit-word{display:none}
+  .world-art:after{background:linear-gradient(180deg,transparent 6%,color-mix(in srgb,var(--portal-background) 74%,transparent) 26%,color-mix(in srgb,var(--portal-background) 95%,transparent) 42%,var(--portal-background) 58%)}
+  .portal-shortcuts h2 br{display:inline}
+  .portal-shortcuts .portal-small{max-width:none;text-align:left}
+  .portal-copy{position:relative;z-index:1}
+  .portal-actions{gap:20px}
+  .portal-section-head{margin-bottom:20px}.portal-small{display:none}
+  .world-card,.world-card:nth-child(2){min-height:470px}
+  .world-content{padding:24px}
+  .portal-page .world-card h3{font-size:32px}
+  .world-content>p:not(.world-kicker){font-size:15px}
+  .world-secondary{font-size:15px;padding-top:18px}
+  .world-card:hover{transform:none;box-shadow:none}.world-card:active{border-color:var(--wa);transform:scale(.985)}
+  .shortcut-grid>a{padding:22px 2px;min-height:72px}.shortcut-grid>a:hover{padding-left:2px}
+  .portal-shortcuts .portal-small{display:block}
+  .portal-footer{padding-bottom:96px}
+  .library-head{padding-top:40px}.library-results{grid-template-columns:1fr}.library-tools{flex-direction:column}.library-tools input,.library-tools select{font-size:16px}.library-result a{padding:22px 22px 22px 24px;min-height:44px}
+}
+@media(hover:none){.world-card:before{display:none}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.fx-ready .reveal{opacity:1;transform:none}}

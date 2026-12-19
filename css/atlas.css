@@ -1,0 +1,98 @@
+/* Heart Soul · illustrated atlas and a quieter, more refined interface. */
+:root{--surface-border:var(--hs-surface-274-331-231-1000, #574168);--surface-glow:var(--hs-primary-268-702-526-94, #b18bdb18)}
+body{background:radial-gradient(ellipse 980px 620px at 0 0,var(--hs-primary-269-457-433-110, #7242a71c),transparent 72%),radial-gradient(ellipse 780px 650px at 100% 60%,var(--hs-secondary-315-459-350-63, #9e4c8910),transparent 70%),var(--hs-background-240-47-250-1000, #09090f)}
+body .topbar{border-bottom:1px solid var(--hs-primary-273-604-356-149, #9e76be26);box-shadow:0 8px 28px #00000019}
+body .panel{background:linear-gradient(145deg,var(--hs-background-260-106-222-1000, #191521),var(--hs-background-253-80-220-1000, #121019));border-color:var(--hs-surface-284-259-197-522, #48354f85);box-shadow:0 10px 35px #00000020}
+body .panel h2{line-height:1.4}
+body :is(.sheet-card,.table-card,.profile-head,.patch-card){border-color:var(--hs-surface-284-259-197-522, #48354f85)}
+body .page-head{padding-bottom:24px;border-bottom:1px solid var(--hs-text-279-682-457-157, #b989d328);margin-bottom:28px}
+body .page-head .eyebrow{letter-spacing:.22em}
+body .btn{transition:background .2s,border-color .2s,box-shadow .2s,transform .2s}
+body .btn:not(.secondary):not(.danger):not(:disabled){background:linear-gradient(115deg,var(--hs-primary-264-500-459-1000, #7345ba),var(--hs-secondary-311-463-356-1000, #a04c91));box-shadow:inset 0 1px #ffffff1f,0 6px 20px var(--hs-primary-278-549-478-110, #9b55c31c)}
+body .btn:hover{box-shadow:0 7px 24px var(--hs-primary-286-551-415-141, #a65dbc24)}
+body .new-ability-form{border-style:solid;border-color:var(--hs-primary-278-375-257-502, #66477880);background:linear-gradient(140deg,var(--hs-background-272-127-292-1000, #21172a),var(--hs-background-263-96-265-1000, #17121f))}
+body :is(.sheet-card,.race-card,.trait-pick,.chapter-card){transition:border-color .2s,box-shadow .2s,transform .2s,background .2s}
+body .sheet-card:hover,body .chapter-card:hover{border-color:var(--hs-primary-273-622-389-1000, #a279c4);transform:translateY(-2px);box-shadow:0 15px 30px #0003}
+body .auth-card{border-color:var(--hs-primary-280-378-264-1000, #69477a);box-shadow:0 24px 90px #0005,0 0 55px var(--hs-primary-286-596-485-39, #b266ca0a)}
+body .sheet-hero{border-color:var(--hs-primary-278-365-269-502, #64447680);background:radial-gradient(ellipse at 95% 30%,var(--hs-primary-282-478-377-165, #8c4ca82a),transparent 68%),var(--hs-background-260-90-261-1000, #15111d)}
+/* The book uses the same identity, with an editorial reading rhythm. */
+body .content{max-width:1120px;padding-top:38px}
+body .hero{padding:38px 20px 30px;border:1px solid var(--hs-surface-282-359-257-439, #65447370);border-radius:22px;background:radial-gradient(ellipse at 50% 0,var(--hs-primary-276-571-406-157, #9b65be28),transparent 70%),var(--hs-background-258-92-277-1000, #15111e);margin-bottom:24px}
+body .hero h1{color:var(--hs-primary-268-935-515-1000, #eee6f7);text-shadow:none;background:none;font-size:clamp(32px,5vw,60px);letter-spacing:.06em}
+body .hero .tagline{color:var(--hs-text-273-747-240-1000, #c0afce);font-family:inherit;font-size:14px}
+body .stats-row{gap:16px;flex-wrap:wrap}
+body .stat b{color:var(--hs-primary-283-816-574-1000, #dcb5eb);font-size:25px}
+body .stat span{font-family:inherit;font-size:10px;letter-spacing:.05em}
+body .home-part-head h2{font-family:inherit;font-size:11px;letter-spacing:.15em;color:var(--hs-text-273-782-315-1000, #c9b6d9);text-transform:uppercase}
+body .chapter-card{background:linear-gradient(150deg,var(--hs-background-265-124-270-1000, #1e1728),var(--hs-background-253-80-220-1000, #121019));border-color:var(--hs-surface-275-298-250-565, #4f395f90);padding:22px;border-radius:15px;min-width:0}
+body .chapter-card h3{font-size:17px;color:var(--hs-text-270-906-458-1000, #e7dcf2);line-height:1.45}
+body .chapter-card p{font-family:inherit;font-size:12px;line-height:1.65;color:var(--hs-text-273-708-208-1000, #b6a5c4)}
+body .chapter-card .cc-num{font-size:10px;color:var(--hs-text-281-686-375-1000, #ba91cd);letter-spacing:.05em}
+body .chapter-header{padding:26px;border:1px solid var(--hs-primary-276-420-234-376, #70528460);border-radius:18px;background:linear-gradient(135deg,var(--hs-background-270-129-333-1000, #21162c),var(--hs-background-255-86-273-1000, #13101c));margin-bottom:30px}
+body .chapter-header h1{font-size:clamp(27px,4vw,42px);color:var(--hs-primary-269-939-677-1000, #efe5fa);line-height:1.25}
+body .chapter-number{color:var(--hs-text-280-735-481-1000, #c69bdc);letter-spacing:.13em;font-size:10px}
+body .chapter-header .subtitle{color:var(--hs-text-272-722-239-1000, #b9a7c9);font-family:inherit;font-style:normal;font-size:13px}
+body .crumb{font-family:inherit;font-size:11px;color:var(--hs-primary-271-661-214-1000, #a996bb);line-height:1.7;margin-bottom:18px}
+body .subsection-title{scroll-margin-top:100px;border-top:1px solid var(--hs-primary-281-400-265-400, #704b8166);border-bottom:0;padding-top:32px;margin-top:48px;font-size:25px;color:var(--hs-primary-276-906-583-1000, #ead9f5);line-height:1.3}
+body .prose>p{line-height:1.85;color:var(--hs-text-267-816-234-1000, #cfc5db)}
+body .entry{padding:20px;border-color:var(--hs-surface-281-255-215-1000, #46334f);background:var(--hs-background-263-96-265-1000, #17121f);margin-bottom:12px}
+body .entry h3,body .entry .entry-title{color:var(--hs-primary-284-867-500-1000, #e5ccee)}
+body .entry p{line-height:1.8}
+body .race-subnav{gap:7px;padding:16px 0}
+body .race-chip{font-family:inherit;font-size:11px;padding:6px 10px;border-radius:7px;background:var(--hs-background-265-116-322-1000, #1c1427);border:1px solid var(--hs-surface-278-351-263-400, #60427166);color:var(--hs-text-277-792-396-1000, #cfb5df);cursor:pointer}
+body .race-chip.active{border-color:var(--hs-primary-273-739-594-1000, #c095e4);background:var(--hs-surface-271-229-368-1000, #3b2550);color:white}
+body .reading-progress{background:linear-gradient(90deg,var(--hs-primary-265-637-546-1000, #9a70d5),var(--hs-text-309-702-447-1000, #d591cb))}
+body .sidebar-head{padding-top:26px}
+body .sidebar-foot{background:var(--hs-background-258-75-263-1000, #110e18);border-color:var(--hs-surface-280-288-265-400, #50365d66);color:var(--hs-primary-272-659-184-1000, #a998b8);font-size:11px}
+body .sidebar .search-wrap{border-color:var(--hs-primary-280-378-254-1000, #694879);background:var(--hs-background-266-94-333-1000, #171020);border-radius:10px}
+body .page-toc{background:var(--hs-background-266-94-292-1000, #17111f);border:1px solid var(--hs-surface-277-320-288-502, #573a6980);border-radius:12px}
+/* Atlas entrance on the book's home page. */
+.atlas-feature{position:relative;display:grid;grid-template-columns:1fr 210px;align-items:center;gap:24px;min-height:220px;padding:30px;margin:0 0 38px;border:1px solid var(--hs-primary-279-502-283-478, #8b5ca47a);border-radius:20px;background:linear-gradient(110deg,var(--hs-background-278-137-343-1000, #26172f),var(--hs-background-259-94-333-1000, #151020));overflow:hidden}
+.atlas-kicker{display:block;font-family:inherit;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--hs-text-294-731-445-1000, #d39cd9);margin-bottom:10px}
+.atlas-feature h2{font-size:clamp(24px,3vw,32px);line-height:1.25;color:var(--hs-primary-278-931-543-1000, #f0e4f7);margin:0 0 12px}
+.atlas-feature p{font-size:13px;line-height:1.7;color:var(--hs-text-276-733-279-1000, #bfa8ce);max-width:48ch;margin:0 0 20px}
+.atlas-feature .atlas-cta{display:inline-flex;align-items:center;gap:18px;padding:10px 15px;border:1px solid var(--hs-primary-281-614-391-1000, #aa76c3);border-radius:9px;background:var(--hs-primary-281-651-438-71, #b47fcd12);color:var(--hs-primary-283-916-721-1000, #f0daf9);font-size:12px;font-weight:600}
+.atlas-feature .atlas-cta:hover{background:var(--hs-primary-281-651-438-157, #b47fcd28);color:white}
+.atlas-feature-art{display:flex;align-items:center;justify-content:center;position:relative;height:180px}
+.atlas-feature-art img{position:absolute;width:135px;height:170px;object-fit:cover;object-position:center 25%;border:1px solid var(--hs-primary-287-598-327-549, #ac77ba8c);border-radius:12px;box-shadow:0 10px 25px #0008}
+.atlas-feature-art img:first-child{transform:translateX(-48px) rotate(-10deg)}
+.atlas-feature-art img:last-child{transform:translateX(44px) rotate(8deg)}
+/* Chapter index: real links, usable with touch, keyboard, or without scripting. */
+.atlas-intro{margin:28px 0 20px;padding:22px;border:1px solid var(--hs-primary-275-433-267-400, #73518c66);background:var(--hs-background-265-112-333-1000, #1b1326);border-radius:14px}
+.atlas-intro h2{font-size:23px;color:var(--hs-primary-271-939-677-1000, #f0e5fa);margin:0 0 10px}
+.atlas-intro p{font-size:13px;color:var(--hs-text-276-753-254-1000, #c3b0d0);line-height:1.8;margin:0}
+.race-atlas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0 30px}
+.race-atlas-card{display:flex;flex-direction:column;min-width:0;text-decoration:none;border:1px solid var(--hs-primary-282-371-280-467, #69447977);border-radius:12px;overflow:hidden;background:var(--hs-background-268-96-347-1000, #181021);transition:transform .2s,border-color .2s,box-shadow .2s}
+.race-atlas-card:hover,.race-atlas-card:focus-visible{transform:translateY(-3px);border-color:var(--hs-primary-282-776-579-1000, #d3a5e7);box-shadow:0 12px 28px #0006}
+.race-atlas-card img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;object-position:center 25%;background:var(--hs-background-273-137-314-1000, #24182e)}
+.race-atlas-card strong{display:block;font-family:inherit;font-size:12px;font-weight:600;color:var(--hs-primary-281-898-538-1000, #ead7f3);padding:12px;line-height:1.5}
+.race-atlas-card strong::after{content:'';display:inline-block;width:1em;height:1em;background:currentColor;-webkit-mask:var(--m-arrow-ur) center/contain no-repeat;mask:var(--m-arrow-ur) center/contain no-repeat;float:right;color:var(--hs-primary-284-667-459-1000, #bc83d1);margin-left:5px}
+/* One full uncropped reference per race, before its existing rules text. */
+.race-reference{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(220px,.9fr);margin:20px 0 28px;border:1px solid var(--hs-primary-280-508-267-478, #8d60a37a);border-radius:18px;overflow:hidden;background:linear-gradient(140deg,var(--hs-background-278-137-343-1000, #26172f),var(--hs-background-258-88-289-1000, #14101d))}
+.race-reference .ability-art{margin:0;border:0;border-radius:0;background:var(--hs-background-266-57-241-1000, #0e0b12);line-height:0}
+.race-reference .ability-art img{height:auto;max-height:none;aspect-ratio:1;object-fit:contain;width:100%}
+.race-reference figcaption{padding:28px;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.race-reference h3{font-size:clamp(22px,3vw,30px);color:var(--hs-primary-275-933-706-1000, #f0e2fa);line-height:1.3;margin:0 0 16px}
+.race-reference p{font-family:inherit;font-size:14px;color:var(--hs-text-278-778-310-1000, #cbb5d8);line-height:1.8;margin:0 0 18px}
+.race-reference .reference-note{font-size:11px;color:var(--hs-primary-276-665-205-1000, #ad98bb);line-height:1.7;border-top:1px solid var(--hs-primary-282-498-236-231, #8b619d3b);padding-top:16px;margin:0}
+.reference-action{font-size:11px;color:var(--hs-primary-288-776-544-1000, #d9a7e5);margin-top:18px}
+body .media-lightbox{border-color:var(--hs-primary-281-571-306-1000, #9e70b3);max-width:94vw}
+/* Reuse the same illustrations in race selection. */
+body .race-card:has(.race-choice-art){padding:0 0 16px;overflow:hidden;text-align:center;border-radius:13px}
+.race-choice-art{display:block;width:100%;height:auto;aspect-ratio:1.25;object-fit:cover;object-position:center 25%;margin:0 0 12px;background:var(--hs-background-271-127-323-1000, #21162b)}
+body .race-card:has(.race-choice-art) .rname{padding:0 10px;font-size:13px}
+body .race-card:has(.race-choice-art).selected{border-color:var(--hs-primary-285-773-569-1000, #d5a4e6);box-shadow:0 0 0 2px var(--hs-primary-277-667-506-169, #b47fd52b)}
+body .race-card:focus-visible{outline:2px solid var(--hs-primary-280-839-732-1000, #e0b8f4);outline-offset:3px}
+@media(max-width:1000px){.race-atlas{grid-template-columns:repeat(3,minmax(0,1fr))}.race-reference figcaption{padding:22px}}
+@media(max-width:600px){
+ body .content{padding-top:24px}body .hero{padding:28px 14px}body .hero .tagline{font-size:12px}body .stats-row{gap:14px}
+ body .chapter-header{padding:20px 16px;border-radius:14px}body .chapter-header h1{font-size:27px}
+ body .entry{padding:16px}body .subsection-title{font-size:23px;margin-top:38px}
+ .atlas-feature{grid-template-columns:1fr;padding:23px;min-height:0;gap:0}.atlas-feature-art{display:none}.atlas-feature h2{font-size:28px}
+ .atlas-intro{padding:18px}.atlas-intro h2{font-size:21px}
+ .race-atlas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.race-atlas-card strong{font-size:11px;padding:10px}
+ .race-reference{grid-template-columns:1fr;border-radius:14px}.race-reference figcaption{padding:21px}.race-reference h3{font-size:25px}
+ .race-reference .ability-art img{aspect-ratio:1;max-height:none}
+}
+@media(prefers-reduced-motion:reduce){body .chapter-card:hover,.race-atlas-card:hover{transform:none}}
+@media print{.race-atlas,.atlas-feature,.atlas-intro,.reference-action{display:none}.race-reference{break-inside:avoid;border-color:var(--hs-primary-0-667-0-1000, #aaa);background:white}.race-reference h3,.race-reference p{color:black}}
