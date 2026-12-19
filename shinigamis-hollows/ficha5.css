@@ -1,0 +1,122 @@
+/* =====================================================================
+   ficha5.css — Leva 12: bloco Base / Ajuste manual / Total redesenhado,
+   atributos dinâmicos (números que "pulam", barra que brilha, camadas por
+   valor) e acabamento geral da ficha.
+   Carregado depois de ficha4.css. Para desfazer, remova o <link> no index.html
+   (e o markup novo continua funcionando, só sem o visual).
+   Só anima transform/opacity; respeita "reduzir movimento" e some na impressão.
+   ===================================================================== */
+
+.fxs{--ok:#6fe3a0}
+
+/* ---------- bloco de entradas do atributo ---------- */
+.fxs .fx-attr .fx-attr-in{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:stretch;margin-top:2px}
+.fxs .fx-st{display:grid;gap:5px;min-width:0}
+.fxs .fx-st-l{font:600 .72rem var(--f-body,inherit);letter-spacing:.02em;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .2s}
+.fxs .fx-st-c{display:grid;grid-template-columns:34px minmax(0,1fr) 34px;align-items:stretch;overflow:hidden;
+  border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.38);
+  transition:border-color .2s,box-shadow .2s,background .2s}
+.fxs .fx-st-c:focus-within{border-color:var(--ic,var(--blood-l));box-shadow:0 0 0 3px color-mix(in srgb,var(--ic,var(--blood)) 22%,transparent)}
+.fxs .fx-st-c input{min-height:42px;width:100%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;
+  text-align:center;font:700 1.05rem var(--f-mono);color:#fff;-moz-appearance:textfield;appearance:textfield}
+.fxs .fx-st-c input::-webkit-outer-spin-button,.fxs .fx-st-c input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.fxs .fx-st-c input:focus-visible{outline:0;border:0}
+.fxs .fx-step{display:grid;place-items:center;min-height:42px;padding:0;border:0;border-radius:0;background:rgba(255,255,255,.04);
+  color:var(--muted);font:600 1.25rem/1 var(--f-mono);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;
+  transition:background .15s,color .15s,transform .12s}
+.fxs .fx-step:hover{background:color-mix(in srgb,var(--ic,var(--blood)) 22%,transparent);color:#fff}
+.fxs .fx-step:active{transform:scale(.86);background:color-mix(in srgb,var(--ic,var(--blood)) 38%,transparent)}
+.fxs .fx-step:first-child{border-right:1px solid var(--line-soft,var(--line))}
+.fxs .fx-step:last-child{border-left:1px solid var(--line-soft,var(--line))}
+
+/* ajuste manual: muda de cor conforme o sinal */
+.fxs .fx-st-x.zero .fx-st-c{border-style:dashed;background:rgba(0,0,0,.22)}
+.fxs .fx-st-x.zero .fx-st-c input{color:var(--muted);font-weight:500}
+.fxs .fx-st-x.pos .fx-st-l{color:var(--ok)}
+.fxs .fx-st-x.pos .fx-st-c{border-color:color-mix(in srgb,var(--ok) 55%,transparent);background:color-mix(in srgb,var(--ok) 9%,rgba(0,0,0,.35))}
+.fxs .fx-st-x.pos .fx-st-c input{color:var(--ok)}
+.fxs .fx-st-x.neg .fx-st-l{color:var(--bad)}
+.fxs .fx-st-x.neg .fx-st-c{border-color:color-mix(in srgb,var(--bad) 55%,transparent);background:color-mix(in srgb,var(--bad) 9%,rgba(0,0,0,.35))}
+.fxs .fx-st-x.neg .fx-st-c input{color:var(--bad)}
+.fxs .fx-st-x:not(.zero) .fx-st-l::after{content:" · ativo";font-weight:500;opacity:.8}
+
+/* total: faixa de destaque embaixo */
+.fxs .fx-attr .fx-eff{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:8px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ic,var(--blood)) 38%,transparent);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--ic,var(--blood)) 16%,transparent),color-mix(in srgb,var(--ic,var(--blood)) 4%,transparent));
+  font:600 .78rem var(--f-body,inherit);letter-spacing:.02em;color:var(--muted)}
+.fxs .fx-attr .fx-eff b{display:block;min-height:0;border:0;border-radius:0;line-height:1.1;
+  font:800 1.7rem/1.1 var(--f-head);color:#fff;text-shadow:0 0 14px color-mix(in srgb,var(--ic,var(--blood)) 60%,transparent);font-variant-numeric:tabular-nums}
+
+/* ---------- cartão do atributo: vivo ---------- */
+.fxs .fx-attr{transition:transform .2s ease,border-color .25s,box-shadow .25s}
+.fxs .fx-attr:hover,.fxs .fx-attr:focus-within{transform:translateY(-2px);
+  border-color:color-mix(in srgb,var(--ic,var(--blood)) 55%,var(--line));
+  box-shadow:0 10px 26px -14px color-mix(in srgb,var(--ic,var(--blood)) 70%,transparent)}
+.fxs .fx-attr-g{height:7px;position:relative}
+.fxs .fx-attr-g i{position:relative;transition:width .45s cubic-bezier(.3,1.2,.4,1);box-shadow:0 0 10px color-mix(in srgb,var(--ic,var(--blood)) 60%,transparent)}
+.fxs .fx-attr-g i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);transform:translateX(-120%)}
+
+/* camadas por valor: quanto maior o atributo, mais o cartão brilha */
+.fxs .fx-attr[data-tier="2"]{border-color:color-mix(in srgb,var(--ic,var(--blood)) 34%,var(--line))}
+.fxs .fx-attr[data-tier="3"]{border-color:color-mix(in srgb,var(--ic,var(--blood)) 52%,var(--line));box-shadow:0 0 22px -10px color-mix(in srgb,var(--ic,var(--blood)) 70%,transparent)}
+.fxs .fx-attr[data-tier="4"]{border-color:color-mix(in srgb,var(--ic,var(--blood)) 75%,var(--line));box-shadow:0 0 30px -8px color-mix(in srgb,var(--ic,var(--blood)) 80%,transparent)}
+.fxs .fx-attr[data-tier="0"] .fx-attr-g i{opacity:.7}
+.fxs .fx-mod{transition:filter .3s}
+.fxs .fx-attr[data-tier="3"] .fx-mod,.fxs .fx-attr[data-tier="4"] .fx-mod{filter:drop-shadow(0 0 8px color-mix(in srgb,var(--ic,var(--blood)) 75%,transparent))}
+
+@media (prefers-reduced-motion:no-preference){
+  /* entrada escalonada */
+  .fxs .fx-attr{animation:fx5-in .45s cubic-bezier(.2,.8,.3,1) both}
+  .fxs .fx-attr:nth-child(2){animation-delay:.04s}.fxs .fx-attr:nth-child(3){animation-delay:.08s}
+  .fxs .fx-attr:nth-child(4){animation-delay:.12s}.fxs .fx-attr:nth-child(5){animation-delay:.16s}
+  .fxs .fx-attr:nth-child(6){animation-delay:.2s}.fxs .fx-attr:nth-child(7){animation-delay:.24s}
+  .fxs .fx-attr:nth-child(8){animation-delay:.28s}.fxs .fx-attr:nth-child(9){animation-delay:.32s}
+
+  /* quando o valor muda, o número pula e a cor acompanha a direção */
+  .fxs .fx-attr .fx-eff b.bump{animation:fx5-bump .5s cubic-bezier(.3,1.6,.5,1)}
+  .fxs .fx-attr[data-dir="down"] .fx-eff b.bump{animation-name:fx5-bump-down}
+  .fxs .fx-mod.bump{animation:fx5-hex .5s cubic-bezier(.3,1.6,.5,1)}
+  .fxs .fx-attr[data-dir="up"] .fx-attr-g i{animation:fx5-sheen .8s ease-out}
+  .fxs .fx-attr[data-tier="4"] .fx-attr-g i::after{animation:fx5-sheen 3.2s ease-in-out infinite}
+}
+@keyframes fx5-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes fx5-bump{0%{transform:scale(1);color:#fff}35%{transform:scale(1.35);color:var(--ok)}100%{transform:scale(1);color:#fff}}
+@keyframes fx5-bump-down{0%{transform:scale(1);color:#fff}35%{transform:scale(.8);color:var(--bad)}100%{transform:scale(1);color:#fff}}
+@keyframes fx5-hex{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-4deg)}100%{transform:scale(1)}}
+@keyframes fx5-sheen{0%{filter:brightness(1)}40%{filter:brightness(1.6)}100%{filter:brightness(1)}}
+
+/* ---------- acabamento geral da ficha ---------- */
+.fxs .fx-sec{transition:border-color .25s,box-shadow .25s}
+.fxs .fx-sec:hover{border-color:color-mix(in srgb,var(--blood) 38%,var(--line))}
+.fxs .fx-meter{transition:transform .2s,box-shadow .25s,border-color .25s}
+.fxs .fx-meter:hover{transform:translateY(-1px);box-shadow:0 8px 22px -14px rgba(var(--acc),.7)}
+.fxs .fx-bar2 i{transition:width .5s cubic-bezier(.3,1.1,.4,1)}
+.fxs .fx-quick button{transition:transform .12s,background .15s,border-color .15s}
+.fxs .fx-quick button:hover{border-color:var(--blood-l)}
+.fxs .fx-quick button:active{transform:scale(.92)}
+.fxs .go{transition:transform .12s,filter .15s,box-shadow .2s}
+.fxs .go:hover{filter:brightness(1.1)}
+.fxs .go:active{transform:scale(.97)}
+.fxs input[type="number"],.fxs input[type="text"],.fxs select,.fxs textarea{transition:border-color .2s,box-shadow .2s,background .2s}
+.fxs input:focus-visible,.fxs select:focus-visible,.fxs textarea:focus-visible{box-shadow:0 0 0 3px rgba(var(--acc),.2)}
+
+/* ---------- telas pequenas ---------- */
+@media(max-width:520px){
+  .fxs .fx-attr .fx-attr-in{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:8px}
+  .fxs .fx-st-c{grid-template-columns:36px minmax(0,1fr) 36px}
+  .fxs .fx-st-c input,.fxs .fx-step{min-height:46px}
+  .fxs .fx-st-c input{font-size:16px}
+  .fxs .fx-attr .fx-eff b{font-size:1.5rem}
+}
+@media(hover:none){.fxs .fx-attr:hover,.fxs .fx-meter:hover{transform:none}}
+
+/* ---------- impressão ---------- */
+@media print{
+  .fxs .fx-attr{animation:none!important;transform:none!important;box-shadow:none!important}
+  .fxs .fx-step{display:none!important}
+  .fxs .fx-st-c{grid-template-columns:1fr;border-color:#999;background:#fff}
+  .fxs .fx-st-c input,.fxs .fx-st-l,.fxs .fx-attr .fx-eff b{color:#000!important;text-shadow:none}
+  .fxs .fx-attr .fx-eff{background:none;border-color:#999}
+  .fxs .fx-st-x:not(.zero) .fx-st-l::after{content:""}
+}

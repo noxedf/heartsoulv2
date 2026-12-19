@@ -1,0 +1,29 @@
+/* design4.css — menos molduras, mais respiro (12/12/2026). Carregado por último. Para desfazer, remova o <link>. */
+
+/* Hierarquia de molduras: o bloco é o único "cartão"; o que fica dentro dele é mais plano */
+.blk { box-shadow: 0 14px 40px -20px rgba(0,0,0,.75); }
+.gav { background: rgba(255,255,255,.018); box-shadow: none; }
+.gav[open] { background: rgba(255,255,255,.025); }
+.gav-body .card, .gav-body .tool, .gav-body .stat, .gav-body .status { background: rgba(0,0,0,.2); border-color: var(--line-soft); border-top-width: 1px; box-shadow: none; }
+.gav-body .card:hover { transform: none; }
+.gav-body .scroll { box-shadow: none; background: rgba(0,0,0,.16); }
+.gav-body .scroll tbody tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+.blk .card, .blk .tool { box-shadow: none; }
+.blk .gav + .gav { margin-top: .55rem; }
+
+/* Brilho das aberturas de página mais discreto */
+body:not([data-page="inicio"]) .page-head { box-shadow: 0 16px 40px -22px rgba(0,0,0,.8), 0 0 24px rgba(var(--acc), .08); }
+
+/* Citações e avisos: uma linha de cor, sem caixa extra */
+.blk blockquote, .blk .note, .blk .callout { box-shadow: none; }
+
+@media (max-width: 760px) {
+  /* Banner da home: mostra a lua e o portal */
+  .banner { background-position: 84% center; }
+  /* Cartões dentro de gavetas: sem a faixa colorida do topo, só o texto organizado */
+  .gav-body .card { padding: 12px 13px; border-radius: 12px; }
+  .gav-body .card + .card { margin-top: 10px; }
+  .gav > summary { background: none; }
+  .gav[open] > summary { background: linear-gradient(90deg, rgba(var(--acc), .1), transparent 70%); }
+  .blk { box-shadow: none; }
+}

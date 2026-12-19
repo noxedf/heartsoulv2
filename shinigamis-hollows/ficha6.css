@@ -1,0 +1,157 @@
+/* Leva 20 — botão "Voltar às fichas" e links de navegação das fichas */
+
+/* Voltar às fichas: botão em pílula com seta num disco */
+.fxs .fx-back{margin:0 0 18px}
+.fxs .fx-back a.fx-backbtn{
+  display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 7px;
+  font:600 .92rem var(--f-body);letter-spacing:.02em;line-height:1;
+  color:var(--blood-l);text-decoration:none;cursor:pointer;
+  border:1px solid var(--blood-d);border-radius:999px;
+  background:linear-gradient(180deg,rgba(var(--acc),.16),rgba(var(--acc),.04));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 6px 18px rgba(0,0,0,.4);
+  transition:transform .18s,border-color .18s,box-shadow .18s,filter .18s;
+}
+.fxs .fx-back a.fx-backbtn .ar{
+  display:grid;place-items:center;flex:0 0 auto;width:30px;height:30px;border-radius:50%;
+  color:var(--blood-l);background:rgba(var(--acc),.18);border:1px solid var(--blood-d);
+  transition:transform .2s,background .2s,color .2s,border-color .2s;
+}
+.fxs .fx-back a.fx-backbtn .ar svg{width:16px;height:16px;display:block;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.fxs .fx-back a.fx-backbtn:hover{
+  transform:translateY(-1px);border-color:var(--blood);filter:brightness(1.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 24px rgba(var(--acc),.28);
+}
+.fxs .fx-back a.fx-backbtn:hover .ar{transform:translateX(-3px);color:#0b0710;background:var(--gold-grad);border-color:var(--blood-l)}
+.fxs .fx-back a.fx-backbtn:active{transform:translateY(0) scale(.98)}
+.fxs .fx-back a.fx-backbtn:focus-visible{outline:2px solid var(--blood-l);outline-offset:3px}
+
+/* Links de consulta (Compêndio, páginas de raça): botão discreto com seta */
+.fxs a.fx-linkbtn{
+  display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:.4rem 1rem;
+  font:600 .88rem var(--f-body);color:var(--blood-l);text-decoration:none;
+  border:1px solid var(--blood-d);border-radius:10px;background:rgba(var(--acc),.08);
+  transition:transform .15s,border-color .15s,filter .15s,background .15s;
+}
+.fxs a.fx-linkbtn::after{content:"→";transition:transform .18s}
+.fxs a.fx-linkbtn:hover{border-color:var(--blood);background:rgba(var(--acc),.16);filter:brightness(1.12)}
+.fxs a.fx-linkbtn:hover::after{transform:translateX(4px)}
+.fxs a.fx-linkbtn:focus-visible{outline:2px solid var(--blood-l);outline-offset:2px}
+.fxs .fx-hint.fx-hint-link{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+
+/* Links dentro de texto: sublinhado pontilhado em vez do sublinhado cru do navegador */
+.fxs .fx-hint a:not(.fx-linkbtn),.fxs .fx-sec p a{
+  text-decoration:underline dotted;text-decoration-color:var(--blood-d);
+  text-decoration-thickness:1.5px;text-underline-offset:4px;transition:text-decoration-color .15s,color .15s;
+}
+.fxs .fx-hint a:not(.fx-linkbtn):hover,.fxs .fx-sec p a:hover{text-decoration-style:solid;text-decoration-color:var(--blood-l);color:#fff}
+
+@media (max-width:720px){
+  .fxs .fx-back{margin:6px 0 14px}
+  .fxs .fx-back a.fx-backbtn{min-height:44px}
+  .fxs a.fx-linkbtn{min-height:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .fxs .fx-back a.fx-backbtn,.fxs .fx-back a.fx-backbtn .ar,.fxs a.fx-linkbtn,.fxs a.fx-linkbtn::after{transition:none}
+}
+
+/* ===== Complemento racial: cabeçalho, atalhos e seções ===== */
+.fxs .fx-racahead{
+  position:relative;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;
+  margin:34px 0 20px;padding:22px clamp(16px,3vw,28px) 18px;overflow:hidden;
+  border:1px solid var(--line);border-left:4px solid var(--blood);border-radius:20px;
+  background:
+    radial-gradient(120% 140% at 100% 0%,rgba(var(--acc),.22),transparent 60%),
+    linear-gradient(160deg,var(--surf-a),var(--surf-b));
+  box-shadow:var(--shadow-lg);
+}
+.fxs .fx-rh-kanji{
+  position:absolute;right:clamp(10px,3vw,30px);top:-18px;font:800 clamp(6rem,16vw,9.5rem)/1 var(--f-head);
+  color:rgba(var(--acc),.1);pointer-events:none;user-select:none;
+}
+.fxs .fx-rh-t{position:relative;min-width:0}
+.fxs .fx-rh-t h3{margin:2px 0 4px;font:700 clamp(1.5rem,4vw,2.2rem)/1.1 var(--f-head);color:#fff}
+.fxs .fx-rh-t p{margin:0;color:var(--muted);font-size:.92rem}
+.fxs .fx-racahead>.fx-linkbtn{position:relative;justify-self:end;white-space:nowrap}
+.fxs .fx-rh-chips{position:relative;grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.fxs .fx-rh-chips li{
+  display:grid;gap:1px;min-width:104px;padding:7px 12px;border:1px solid var(--line);border-radius:12px;
+  background:rgba(0,0,0,.34);
+}
+.fxs .fx-rh-chips small{font:600 .64rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fxs .fx-rh-chips b{font:700 .95rem var(--f-body);color:var(--blood-l);overflow-wrap:anywhere}
+.fxs .fx-rh-nav{position:relative;grid-column:1/-1;display:flex;gap:6px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);overflow-x:auto;scrollbar-width:thin}
+.fxs .fx-rh-nav button{flex:0 0 auto;min-height:34px;padding:0 13px;font:600 .8rem var(--f-body);border-radius:999px;white-space:nowrap}
+.fxs .fx-rh-nav button:hover{background:rgba(var(--acc),.18)}
+
+.fxs{counter-reset:rsec}
+.fxs .fx-racesec{counter-increment:rsec;scroll-margin-top:70px}
+.fxs .fx-racesec>.st::after{
+  content:counter(rsec,decimal-leading-zero);margin-left:auto;padding:2px 9px;border-radius:99px;
+  font:600 .7rem var(--f-mono);letter-spacing:.08em;color:var(--blood-l);
+  border:1px solid var(--blood-d);background:rgba(var(--acc),.08);
+}
+.fxs .fx-racesec .fx-hint:not(.fx-hint-link){
+  padding:.55rem .85rem;border-left:3px solid var(--blood-d);border-radius:0 12px 12px 0;
+  background:rgba(var(--acc),.06);
+}
+.fxs .fx-racesec .fx-hint.fx-alerta,.fxs .fx-racesec .fx-hint.fx-aviso{
+  border-left-color:var(--warn);background:rgba(243,198,117,.08);color:var(--warn);
+}
+.fxs .fx-racesec .fx-f>span{font:600 .72rem var(--f-body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.fxs .fx-racesec select{
+  appearance:none;-webkit-appearance:none;padding-right:38px;
+  background:
+    linear-gradient(45deg,transparent 50%,var(--blood-l) 50%) calc(100% - 20px) 54%/6px 6px no-repeat,
+    linear-gradient(135deg,var(--blood-l) 50%,transparent 50%) calc(100% - 14px) 54%/6px 6px no-repeat,
+    rgba(0,0,0,.42);
+}
+.fxs .fx-racesec select:hover,.fxs .fx-racesec input:hover,.fxs .fx-racesec textarea:hover{border-color:var(--blood-d)}
+
+/* Regras do Compêndio dentro das seções */
+.fxs .fx-racesec .fx-regra{border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);transition:border-color .15s,background .15s}
+.fxs .fx-racesec .fx-regra>summary{
+  display:flex;align-items:center;gap:10px;list-style:none;min-height:46px;
+}
+.fxs .fx-racesec .fx-regra>summary::-webkit-details-marker{display:none}
+.fxs .fx-racesec .fx-regra>summary::before{
+  content:"❖";display:grid;place-items:center;width:26px;height:26px;border-radius:8px;font-size:.8rem;
+  color:var(--blood-l);background:rgba(var(--acc),.14);border:1px solid var(--blood-d);
+}
+.fxs .fx-racesec .fx-regra>summary::after{content:"+";margin-left:auto;font:600 1.2rem var(--f-mono);color:var(--blood-l);transition:transform .2s}
+.fxs .fx-racesec .fx-regra[open]{border-color:var(--blood-d);background:rgba(var(--acc),.05)}
+.fxs .fx-racesec .fx-regra[open]>summary::after{transform:rotate(45deg)}
+
+@media (max-width:720px){
+  .fxs .fx-racahead{grid-template-columns:1fr;margin-top:26px;border-radius:16px}
+  .fxs .fx-racahead>.fx-linkbtn{justify-self:start}
+  .fxs .fx-rh-chips li{flex:1 1 calc(50% - 8px);min-width:0}
+  .fxs .fx-racesec>.st::after{display:none}
+}
+@media print{.fxs .fx-rh-nav,.fxs .fx-racahead>.fx-linkbtn{display:none}.fxs .fx-rh-kanji{display:none}}
+
+/* Caixas de texto da ficha: largura do campo, altura do conteúdo. */
+.fxs textarea.fx-grow{
+  display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;
+  min-height:42px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;
+  overflow:hidden;resize:none
+}
+.fxs textarea.fx-grow[rows="1"]{padding-top:.55rem;padding-bottom:.55rem}
+.fxs textarea.fx-grow[rows="3"]{min-height:5.5rem}
+.fxs .fx-chunk textarea.fx-grow{min-height:140px}
+.fxs .fx-notas>textarea.fx-grow{min-height:8.5rem;line-height:1.5}
+.fxs .gal-f textarea.fx-grow{min-height:36px;padding:.4rem .6rem;font-size:.85rem}
+@supports (field-sizing:content){
+  .fxs textarea.fx-grow{field-sizing:content}
+}
+@media print{
+  .fxs .fx-notas>textarea.fx-grow{display:none}
+}
+
+/* Give name and details their own rows without changing numeric controls. */
+#fxEditor .fx-grid > .fx-f:has(> textarea.fx-grow){grid-column:1/-1}
+#fxEditor .fx-row.lst{grid-template-columns:minmax(0,1fr) auto;align-items:start}
+#fxEditor .fx-row.lst > .fx-f > span{display:block}
+#fxEditor .fx-row.lst > .fx-f:first-child{grid-column:1;grid-row:1}
+#fxEditor .fx-row.lst > .fx-x{grid-column:2;grid-row:1}
+#fxEditor .fx-row.lst > .wide{grid-column:1/-1;grid-row:auto}
+#fxEditor .fx-row.lst > .qtd{grid-column:1;grid-row:2;width:min(100%,7rem)}

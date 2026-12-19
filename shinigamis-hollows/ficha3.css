@@ -1,0 +1,47 @@
+/* =====================================================================
+   ficha3.css — ícones das técnicas e dos status (icones-tecnicas.js)
+   Carregado depois de ficha2.css. Para desfazer, remova o <link> no index.html.
+   ===================================================================== */
+
+/* a cor do ícone vem sempre de --ic (regras de rótulo da ficha não podem apagá-la) */
+.fxs .ico.ico2{color:var(--ic)!important}
+/* brilho: o ícone "acende" na cor da técnica */
+.fxs .ico2 svg{overflow:visible;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ic) 55%,transparent)) drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.fxs .ico2{transition:transform .22s ease}
+.fxs .cat-it:hover .ico2,.fxs .cat-r:hover .ico2{transform:scale(1.07) rotate(-3deg)}
+.fxs .cat-it .cat-ic,.fxs .cat-r .cat-ic{filter:saturate(1.15)}
+.fxs .cat-it{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 16%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--c) 8%,transparent),rgba(0,0,0,.32))}
+.fxs .cat-r{background:radial-gradient(120% 90% at 0% 0%,color-mix(in srgb,var(--c) 13%,transparent),transparent 60%),linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,transparent),rgba(0,0,0,.3))}
+
+/* ícones de status dentro de rótulos e títulos */
+.fxs .ico-dec{display:inline-grid;vertical-align:-6px;margin-right:7px;width:24px;height:24px;flex:none}
+.fxs .ico-dec .ico{width:100%;height:100%}
+.fxs .ico-dec .ico2 svg{filter:drop-shadow(0 0 3px color-mix(in srgb,var(--ic) 50%,transparent))}
+.fxs .st > .ico-h{width:30px;height:30px;vertical-align:-8px;margin-right:10px}
+.fxs .fx-box > span > .ico-lbl,.fxs .fx-f > span > .ico-lbl{width:20px;height:20px;vertical-align:-5px;margin-right:6px}
+.fxs .fx-prof > b > .ico-lbl{width:26px;height:26px;vertical-align:-8px}
+.fxs .fx-box > .ico-box{display:block;width:30px;height:30px;margin:0 auto 4px}
+.fxs .ico-btn{width:22px;height:22px;vertical-align:-6px;margin-right:6px}
+
+/* atributos: ícone ao lado do nome */
+.fxs .fx-attr-id{display:flex;align-items:center;gap:11px;min-width:0}
+.fxs .fx-ico{display:block;flex:none;width:42px;height:42px}
+.fxs .fx-attr-h .fx-ico + .fx-attr-n b{font-size:1.12rem}
+.fxs .fx-attr > *{position:relative;z-index:1}
+.fxs .fx-attr::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 0% 0%,color-mix(in srgb,var(--ic,#ffd633) 14%,transparent),transparent 65%)}
+.fxs .fx-attr::after{background:linear-gradient(180deg,var(--ic,#ffd633),color-mix(in srgb,var(--ic,#ffd633) 30%,transparent))}
+.fxs .fx-attr-g i{background:linear-gradient(90deg,color-mix(in srgb,var(--ic,#ffd633) 55%,#000),var(--ic,#ffd633))}
+
+/* recursos: ícone no título do medidor */
+.fxs .fx-meter-h b{display:inline-flex;align-items:center;gap:8px}
+.fxs .fx-meter-h b .fx-ico{width:30px;height:30px}
+.fxs .fx-hm-h b{display:inline-flex;align-items:center;gap:6px}
+.fxs .fx-hm-h b .fx-ico{width:22px;height:22px}
+
+@media(max-width:760px){
+  .fxs .fx-ico{width:34px;height:34px}
+  .fxs .fx-attr-id{gap:9px}
+  .fxs .st > .ico-h{width:26px;height:26px;margin-right:8px;vertical-align:-7px}
+}
+@media print{.fxs .ico2 svg{filter:none}.fxs .ico-dec{display:none}}
+@media(prefers-reduced-motion:reduce){.fxs .ico2{transition:none}.fxs .cat-it:hover .ico2,.fxs .cat-r:hover .ico2{transform:none}}

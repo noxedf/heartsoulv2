@@ -1,0 +1,47 @@
+/* =====================================================================
+   Shinigamis & Hollows — design2.css (leva de refinamento)
+   Carregado depois de design.css. Só ajusta o que já existe:
+   navegação "Nesta página" no celular, rótulos, leitura, desempenho
+   do Kidō e foco/toque. Para desfazer tudo, remova o <link> no index.html.
+   ===================================================================== */
+
+/* --- 1. "Nesta página": no celular vira uma faixa rolável de uma linha,
+        em vez de ocupar duas telas antes do conteúdo --- */
+@media (max-width: 700px) {
+  body[data-page] .page-toc { padding: 12px 0 12px 14px; margin-bottom: 20px; border-radius: 14px; }
+  body[data-page] .page-toc-label { margin-bottom: 8px; }
+  body[data-page] .page-toc-list {
+    display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; padding: 2px 14px 6px 0; margin: 0;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  body[data-page] .page-toc-list::-webkit-scrollbar { display: none; }
+  body[data-page] .page-toc-list a {
+    flex: 0 0 auto; min-height: 44px; max-width: 70vw; padding: 8px 14px; white-space: nowrap;
+    scroll-snap-align: start; border-radius: 999px;
+  }
+}
+
+/* --- 2. Rótulos: frase normal em vez de caixa-alta espaçada --- */
+.page-toc-label { text-transform: none; letter-spacing: .02em; font-size: .9rem; font-weight: 600; }
+.blk .ref, p.ref { text-transform: none; letter-spacing: .01em; font-size: .88rem; font-weight: 600; line-height: 1.4; }
+
+/* --- 3. Leitura --- */
+.blk p, .blk li { max-width: 70ch; }
+.blk .bt { line-height: 1.2; }
+.blk > .bt + .badge, .blk .bt .badge { margin-left: .4em; }
+
+/* --- 4. Kidō: as 99+99+99 técnicas só são desenhadas perto da tela --- */
+#p-kido .grid > .card, #p-kido .hd { content-visibility: auto; contain-intrinsic-size: auto 220px; }
+
+/* --- 5. Toque e foco --- */
+a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(var(--acc), .18); }
+button, summary, .page-toc-list a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 3px; }
+@media (pointer: coarse) { .gav > summary, .btns button, .filters button, .kd-tabs button { min-height: 44px; } }
+
+/* --- 6. Tabelas: cabeçalho legível e linha de foco no hover (desktop) --- */
+@media (hover: hover) { .scroll tbody tr:hover td { background: rgba(var(--acc), .06); } }
+.scroll th { font-weight: 600; letter-spacing: .01em; }

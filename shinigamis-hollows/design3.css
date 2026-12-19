@@ -1,0 +1,66 @@
+/* design3.css — acabamento geral (12/12/2026). Carregado depois de design2.css; usa as cores de cada seção (--acc, --blood, --blood-l). Para desfazer, remova o <link>. */
+:root { --raio: 18px; --sombra: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 48px -18px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.35); }
+
+/* Leitura: linha mais larga, ritmo mais respirado */
+.blk > p, .blk li, .gav-body > p, .blk p, .gav-body li { max-width: 76ch; line-height: 1.78; text-wrap: pretty; hyphens: manual; }
+.blk > p + p { margin-top: 1.05em; }
+.blk strong, .blk b { color: var(--blood-l); font-weight: 650; }
+.blk ul, .blk ol { padding-left: 1.3em; }
+.blk li::marker { color: var(--blood); }
+.blk li + li { margin-top: .35em; }
+
+/* Blocos: mais profundidade e espaço entre eles */
+.blk { border-radius: var(--raio); box-shadow: var(--sombra); margin-block: 1.6rem; }
+.blk .bt { border-bottom: 0; padding-bottom: 14px; background: linear-gradient(90deg, rgba(var(--acc), .55), rgba(var(--acc), .08) 55%, transparent) bottom / 100% 1px no-repeat; }
+
+/* Gavetas: trilho de cor ao abrir e resposta ao toque */
+.gav { border-radius: 14px; transition: border-color .25s, box-shadow .25s, background-color .25s; }
+.gav[open] { box-shadow: -3px 0 0 0 var(--blood), 0 12px 36px rgba(0,0,0,.4); }
+.gav > summary { transition: background-color .2s, color .2s; }
+.gav[open] > summary { color: var(--blood-l); background: linear-gradient(90deg, rgba(var(--acc), .12), transparent 70%); }
+.gav > summary:active { background: rgba(var(--acc), .16); }
+.gav-body { animation: gav-abre .28s ease-out; }
+@keyframes gav-abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Tabelas: cantos, leitura por linha e primeira coluna em destaque */
+.scroll { border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.22); box-shadow: 0 8px 26px rgba(0,0,0,.3); }
+.scroll table { border-collapse: separate; border-spacing: 0; }
+.scroll td, .scroll th { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); }
+.scroll tbody tr:nth-child(even) td { background: rgba(255,255,255,.022); }
+.scroll tbody tr { transition: background-color .15s; }
+.scroll tbody tr:hover td { background: rgba(var(--acc), .1); }
+.scroll tbody tr:last-child td { border-bottom: 0; }
+.scroll td:first-child { color: var(--blood-l); font-weight: 600; }
+
+/* Botões e campos: estados claros e consistentes */
+.go, .gav-bar button, .kd-tabs button { transition: transform .15s, filter .15s, box-shadow .2s, background-color .2s, border-color .2s; }
+.go:hover { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(var(--acc), .42); }
+.go:active, .gav-bar button:active { transform: translateY(1px) scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea { transition: border-color .2s, box-shadow .2s, background-color .2s; }
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus { outline: none; border-color: var(--blood); box-shadow: 0 0 0 3px rgba(var(--acc), .22); }
+:where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blood-l); outline-offset: 3px; border-radius: 8px; }
+
+/* Cartões e ferramentas */
+.card { box-shadow: var(--sombra); }
+.tool { border-radius: var(--raio); }
+@media (hover: hover) { .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--blood) 50%, var(--line)); } }
+
+/* Menu lateral: item ativo e foco mais legíveis */
+.side a, nav a { transition: background-color .18s, color .18s; }
+
+/* Barra de rolagem no tema */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: #050407; }
+*::-webkit-scrollbar-thumb { background: var(--blood-d); border-radius: 8px; border: 2px solid #050407; }
+*::-webkit-scrollbar-thumb:hover { background: var(--blood); }
+
+/* Celular */
+@media (max-width: 600px) {
+  .blk { margin-block: 1.1rem; border-radius: 16px; }
+  .blk > p, .blk li, .blk p { line-height: 1.7; font-size: 1.02rem; }
+  .scroll td, .scroll th { padding: 10px 11px; font-size: .94rem; }
+  .gav > summary { min-height: 56px; }
+  .gav[open] { box-shadow: -2px 0 0 0 var(--blood), 0 8px 24px rgba(0,0,0,.4); }
+}
+@media (prefers-reduced-motion: reduce) { .gav-body { animation: none; } .card:hover { transform: none; } * { scroll-behavior: auto !important; } }
+@media print { .gav-body { animation: none; } .blk { box-shadow: none; } }

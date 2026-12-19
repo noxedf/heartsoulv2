@@ -1,0 +1,79 @@
+/* =====================================================================
+   ficha2.css — refinamento visual do editor de fichas
+   Carregado depois de ficha.css. Para desfazer, remova o <link> no index.html.
+   ===================================================================== */
+
+/* --- Rótulos dos campos: legíveis, sem caixa-alta espaçada --- */
+.fxs label.fx-f > span, .fxs .fld > span { text-transform: none; letter-spacing: .01em; font-size: .8rem; font-weight: 600; }
+.fxs .fx-attr-in label, .fxs .fx-eff { text-transform: none; letter-spacing: .01em; font-size: .72rem; }
+
+/* --- Barra de ações: hierarquia clara (principal > secundárias > destrutiva) --- */
+.fxs #fxEditor .fx-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: stretch; }
+.fxs #fxEditor .fx-bar .fx-danger { margin-left: auto; }
+@media (max-width: 760px) {
+  .fxs #fxEditor .fx-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .fxs #fxEditor .fx-bar [data-act="discord"] { grid-column: 1 / -1; min-height: 50px; }
+  .fxs #fxEditor .fx-bar [data-act="dup"], .fxs #fxEditor .fx-bar [data-act="export"], .fxs #fxEditor .fx-bar [data-act="print"] { min-height: 44px; padding-inline: 6px; font-size: .82rem; }
+  .fxs #fxEditor .fx-bar [data-act="export"] { font-size: 0; }
+  .fxs #fxEditor .fx-bar [data-act="export"]::after { content: "Exportar"; font-size: .82rem; }
+  .fxs #fxEditor .fx-bar .fx-danger { grid-column: 1 / 2; margin-left: 0; min-height: 40px; font-size: .8rem; }
+  .fxs #fxEditor .fx-bar .fx-fold-all { grid-column: 2 / -1; min-height: 40px; }
+}
+
+/* --- Identidade no celular: retrato ao lado dos botões, não solto --- */
+@media (max-width: 760px) {
+  .fxs .fx-portrait { grid-auto-flow: column; justify-content: start; align-items: end; gap: 14px; justify-items: stretch; }
+  .fxs .fx-pic { width: 112px; height: 144px; }
+  .fxs .fx-pbtn { display: grid; gap: 8px; align-content: end; }
+  .fxs .fx-pbtn .go { min-height: 44px; text-align: center; }
+}
+/* campo sozinho na última linha ocupa a largura toda */
+.fxs .fx-grid > .fx-f:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* --- Cabeçalhos de seção: área de toque confortável --- */
+.fxs .fx-sec > .st { min-height: 52px; display: flex; align-items: center; }
+.fxs .fx-sec > .st:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 3px; border-radius: 10px; }
+
+/* --- Atributos mais compactos no celular (cada cartão ocupava ~165px) --- */
+@media (max-width: 760px) {
+  .fxs .fx-attrs { gap: 10px; }
+  .fxs .fx-attr { padding: 10px 12px 12px; border-radius: 14px; }
+  .fxs .fx-attr-in { margin-top: 6px; gap: 6px; }
+  .fxs .fx-attr-in input { min-height: 40px; }
+}
+
+/* --- Botões flutuantes não escondem mais o fim do formulário --- */
+@media (max-width: 1000px) {
+  body[data-page=ficha] #fichasApp { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* --- Campos: foco visível e alvo de toque --- */
+.fxs input:focus-visible, .fxs select:focus-visible, .fxs textarea:focus-visible {
+  outline: 2px solid var(--blood-l); outline-offset: 1px; border-color: var(--blood-l);
+}
+@media (pointer: coarse) {
+  .fxs input[type="text"], .fxs input[type="number"], .fxs select { min-height: 44px; }
+  .fxs .fx-quick button { min-height: 44px; }
+}
+
+/* --- Lista de fichas no celular: cartão horizontal (era ~340px de altura cada) --- */
+@media (max-width: 600px) {
+  .fxs .pcs { grid-template-columns: 1fr; gap: 12px; }
+  .fxs .fcard.novo { min-height: 0; grid-auto-flow: column; justify-content: center; align-items: center; gap: 12px; padding: 14px; }
+  .fxs .fcard.novo .plus { width: 40px; height: 40px; font-size: 1.6rem; }
+  .fxs .fcard.pc { grid-template-columns: 116px minmax(0, 1fr); align-items: stretch; }
+  .fxs .pc-pic { height: auto; min-height: 150px; }
+  .fxs .pc-pic > b { font-size: 2.8rem; }
+  .fxs .pc-pic::before { font-size: 5rem; }
+  .fxs .pc-lv { left: 8px; bottom: 8px; padding: 2px 9px 3px; }
+  .fxs .pc-st { right: 6px; top: 6px; }
+  .fxs .pc-body { padding: 12px 14px 12px 12px; align-content: center; }
+  .fxs .fcard.pc strong { font-size: 1.1rem; }
+}
+
+/* --- Login: entrar em destaque, alternativas lado a lado, "esqueci" como link --- */
+.fxs #fLogin { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.fxs #fLogin > .fld, .fxs #fLogin > .go, .fxs #fLogin > .msg, .fxs #fLogin > #esqueci { grid-column: 1 / -1; }
+.fxs #fLogin #esqueci { border: 0; background: none; box-shadow: none; min-height: 40px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; font-weight: 500; }
+.fxs #fLogin #esqueci:hover { color: var(--blood-l); }
+.fxs #fLogin #criar, .fxs #fLogin #google { font-size: .9rem; padding-inline: 8px; white-space: nowrap; }
